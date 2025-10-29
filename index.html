@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>--Bridges in Difference— </title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      background-color: rgb(255, 78, 78);
+      background-image: url('background.jpeg'); /* your room background */
+      background-size: cover;
+      background-position: center;
+      position: relative;
+      font-family: Arial, sans-serif;
+    }
+
+    /* Image buttons */
+    .item-btn {
+      position: absolute;
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+
+    .item-btn:hover {
+      transform: scale(1.1);
+    }
+
+    /* Textbox styling */
+       .textbox {
+    display: none; /* hidden by default */
+    position: fixed; /* changed from absolute to fixed */
+    top: 20px;      /* fixed distance from top */
+    left: 20px;     /* fixed distance from left */
+    padding: 15px;
+    background-color: rgb(0, 0, 0);
+    color: #fff;
+    border-radius: 8px;
+    max-width: 220px;
+    z-index: 1000;
+    font-size: 14px;
+    line-height: 1.4;
+  }
+
+
+    /* Intro text */
+    .intro-text {
+      position: absolute;
+      top: 10%;
+      left: 50%;
+      transform: translateX(-50%);
+      color: white;
+      font-size: 24px;
+      font-weight: bold;
+      background-color: rgba(0, 0, 0, 0);
+      padding: 10px 20px;
+      border-radius: 5px;
+    }
+  </style>
+</head>
+<body>
+  <!-- Image buttons -->
+  <img class="item-btn" src="birdfinal.png" style="top: 0%; left: 33.5%; width: 600px; height: auto;" 
+     data-text='Capture life through the camera, see the world through your eyes — what do you notice in common? <a href="https://youtu.be/wo7XjqFgGmM" target="_blank" style="color:yellow; text-decoration:underline;">Watch Video</a>'>
+
+  <img class="item-btn" src="camerafinal.png" style="top: 65%; left: 85%; width: 150px; height: auto;" data-text="In openness and ease, we raise our cameras to capture life’s gentle rhythm.">
+  <img class="item-btn" src="stonefinal.png" style="top: 63%; left: 20%; width: 75px; height: auto;" data-text="Living in a foreign land, we discover subtle common ground amid great differences.">
+
+  <img class="item-btn" src="laptopfinal.png" style="top: 56%; left: 30%; width: 260px; height: auto;" data-text="Alone at home, I feel relaxed and content. The sea and the bird embody comfort and calm, while shared emotions create harmony and belonging">
+
+  <!-- Intro text -->
+  <div class="intro-text">
+    --Bridges in Difference— 
+    click on items to explore
+  </div>
+
+  <!-- Textbox -->
+  <div id="textbox" class="textbox"></div>
+
+  <script>
+     const buttons = document.querySelectorAll('.item-btn');
+  const textbox = document.getElementById('textbox');
+
+buttons.forEach(btn => {
+  btn.addEventListener('click', (e) => {
+    e.stopPropagation(); // prevent body click from closing immediately
+    textbox.innerHTML = btn.dataset.text;  // <-- change made here
+    // Display in top-left corner
+    textbox.style.display = 'block';
+  });
+});
+
+
+  // Hide textbox when clicking elsewhere
+  document.addEventListener('click', () => {
+    textbox.style.display = 'none';
+  });
+  </script>
+</body>
+</html>
